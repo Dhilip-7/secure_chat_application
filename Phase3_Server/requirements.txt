@@ -1,0 +1,2 @@
+# Python dependencies for Phase 1 Server
+websockets>=12.0

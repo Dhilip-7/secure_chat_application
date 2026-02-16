@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC Chat - Phase 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="app-logo">
+                    <div class="logo-icon">🔓</div>
+                    <h1>SC Chat</h1>
+                    <p class="phase-indicator">Phase 1: Unsecured Connection</p>
+                </div>
+                <div class="warning-banner">
+                    <span class="warning-icon">⚠️</span>
+                    <span>WARNING: Messages sent in PLAIN TEXT</span>
+                </div>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Connect to Chat</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chatScreen" class="screen">
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <div class="user-avatar" id="recipientAvatar">👤</div>
+                    <div class="header-info">
+                        <h2 id="recipientName">Select User</h2>
+                        <p id="recipientStatus" class="status-text">Offline</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="onlineUsersBtn" title="Online Users">
+                        <span class="user-count" id="userCount">0</span>
+                        👥
+                    </button>
+                    <button class="icon-btn" id="logoutBtn" title="Logout">🚪</button>
+                </div>
+            </header>
+
+            <!-- Messages Area -->
+            <main class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">💬</div>
+                    <h3>Welcome to SC Chat</h3>
+                    <p>Select a user from the online users list to start chatting</p>
+                    <div class="security-notice">
+                        <p><strong>⚠️ Security Notice:</strong></p>
+                        <p>This is Phase 1 - messages are sent in plain text and can be intercepted!</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span id="typingUsername">Someone</span> is typing...
+            </div>
+
+            <!-- Message Input -->
+            <footer class="message-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" disabled>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Online Users Sidebar -->
+        <aside class="sidebar" id="usersSidebar">
+            <div class="sidebar-header">
+                <h3>Online Users</h3>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+            <div class="sidebar-content">
+                <ul id="usersList" class="users-list">
+                    <!-- Users will be populated here -->
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
